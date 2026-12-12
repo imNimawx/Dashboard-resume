@@ -1,5 +1,5 @@
 import React from "react";
 
-export default function UpdateBarnd() {
+export default function UpdateBrand() {
   return <div>UpdateBarnd</div>;
 }

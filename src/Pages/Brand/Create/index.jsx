@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function createBrand() {
+export default function CreateBrand() {
   return (
     <div>createBrand</div>
   )
