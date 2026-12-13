@@ -16,10 +16,10 @@ export default function Navbar() {
   return (
     <header
       dir="rtl"
-      className="w-full bg-surface border-b border-border h-16 sm:h-20 flex items-center justify-between px-4 sm:px-8 shadow-sm sticky top-0 z-40 font-sans transition-colors duration-300"
+      className="w-full bg-surface/80 backdrop-blur-md border-b border-border h-20 flex items-center justify-between px-6 sm:px-8 sticky top-0 z-40 font-sans transition-colors duration-300"
     >
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center font-bold text-lg sm:text-xl border border-primary/20 shadow-sm shrink-0">
+      <div className="flex items-center gap-4">
+        <div className="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center font-bold text-lg border border-primary/20 shadow-sm shrink-0">
           {user?.fullName?.charAt(0) || "م"}
         </div>
 
@@ -39,7 +39,7 @@ export default function Navbar() {
 
       <button
         onClick={handleLogout}
-        className="bg-error/10 text-error hover:bg-error hover:text-white px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl text-sm font-medium transition-all duration-300 border border-error/20 hover:border-transparent shadow-sm hover:shadow-md"
+        className="bg-error/10 text-error hover:bg-error hover:text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 border border-error/20 hover:border-transparent shadow-sm hover:shadow-md"
       >
         خروج
       </button>
