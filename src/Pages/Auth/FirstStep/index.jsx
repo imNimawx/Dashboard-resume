@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -19,7 +18,6 @@ export default function FirstStep({
 
   const { token } = useSelector((state) => state.auth);
 
-  // Redirect authenticated users
   if (token) {
     return <Navigate to="/dashboard" replace />;
   }
@@ -67,47 +65,79 @@ export default function FirstStep({
   };
 
   return (
-    <div>
-      <h1>ورود به پنل مدیریت</h1>
+    <div
+      dir="rtl"
+      className="relative min-h-screen flex items-center justify-center bg-background p-4 font-sans overflow-hidden"
+    >
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-primary/10 rounded-full blur-[100px] sm:blur-[150px] pointer-events-none"></div>
 
-      <form onSubmit={handlePassword}>
-        <div>
-          <label htmlFor="phoneNumber">شماره موبایل</label>
-          <input
-            type="text"
-            id="phoneNumber"
-            name="phoneNumber"
-            value={phoneNumber}
-            onChange={(e) => changePhoneNumber(e.target.value)}
-            placeholder="شماره موبایل خود را وارد کنید"
-            required
-          />
+      <div className="relative z-10 w-full max-w-[420px] bg-surface rounded-card shadow-[0_20px_60px_-15px_rgba(79,70,229,0.2)] dark:shadow-[0_20px_60px_-15px_rgba(99,102,241,0.1)] border border-border p-8 sm:p-10 overflow-hidden">
+        
+        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-70"></div>
+
+        <div className="text-center mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-text mb-2">
+            ورود به پنل مدیریت
+          </h1>
+          <p className="text-sm text-text-muted">
+            برای ادامه، اطلاعات حساب کاربری خود را وارد کنید
+          </p>
         </div>
 
-        <div>
-          <label htmlFor="password">رمز عبور</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="رمز عبور خود را وارد کنید"
-            required
-          />
-        </div>
+        <form onSubmit={handlePassword} className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="phoneNumber" className="text-sm font-medium text-text">
+              شماره موبایل
+            </label>
+            <input
+              type="text"
+              id="phoneNumber"
+              name="phoneNumber"
+              value={phoneNumber}
+              onChange={(e) => changePhoneNumber(e.target.value)}
+              placeholder="شماره موبایل خود را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              dir="ltr"
+              style={{ textAlign: "left" }}
+            />
+          </div>
 
-        <button type="submit" disabled={loading}>
-          {loading ? "در حال ورود..." : "ورود"}
-        </button>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="password" className="text-sm font-medium text-text">
+              رمز عبور
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="رمز عبور خود را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              dir="ltr"
+              style={{ textAlign: "left" }}
+            />
+          </div>
 
-        <button
-          type="button"
-          onClick={() => changePage("forget")}
-        >
-          فراموشی رمز عبور
-        </button>
-      </form>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-primary hover:bg-primary-hover text-white py-3.5 rounded-xl font-medium transition-all duration-300 shadow-md shadow-primary/20 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-2"
+          >
+            {loading ? "در حال ورود..." : "ورود"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => changePage("forget")}
+            className="w-full text-sm font-medium text-primary hover:text-primary-hover transition-colors mt-2"
+          >
+            فراموشی رمز عبور؟
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
