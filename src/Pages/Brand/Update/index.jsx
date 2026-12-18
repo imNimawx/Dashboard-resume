@@ -73,7 +73,7 @@ export default function UpdateBrand() {
         if (dataImg.success) {
           image = dataImg.data;
         } else {
-          notify("error", dataImg.message || "upload failed try again");
+          notify("error", dataImg.message || "آپلود تصویر ناموفق بود، دوباره تلاش کنید");
           setLoading(false);
           return;
         }
@@ -122,7 +122,10 @@ export default function UpdateBrand() {
   const items = img
     ?.filter((item) => !item.remove)
     .map((imgItem) => (
-      <div key={imgItem?.data?.name || imgItem?.data}>
+      <div
+        key={imgItem?.data?.name || imgItem?.data}
+        className="relative w-24 h-24 rounded-xl overflow-hidden border border-border bg-background group"
+      >
         <img
           src={
             imgItem.local
@@ -130,6 +133,7 @@ export default function UpdateBrand() {
               : import.meta.env.VITE_BASE_FILE + imgItem.data
           }
           alt="brand preview"
+          className="w-full h-full object-cover"
         />
 
         <button
@@ -144,88 +148,130 @@ export default function UpdateBrand() {
 
             setImg(newImages);
           }}
-          aria-label="Remove image"
+          aria-label="حذف تصویر"
+          className="absolute top-1 end-1 text-error bg-surface rounded-full shadow-md hover:scale-110 transition-transform"
         >
-          <IoMdCloseCircleOutline />
+          <IoMdCloseCircleOutline size={22} />
         </button>
       </div>
     ));
 
   return (
-    <div>
-      <h2>Update Brand</h2>
+    <div dir="rtl" className="w-full max-w-2xl mx-auto font-sans py-4 sm:py-8 px-4 sm:px-0">
+      
+      <div className="mb-6 flex justify-start">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="text-sm font-medium text-text-muted hover:text-primary transition-colors flex items-center gap-1"
+        >
+          <span>&rarr;</span>
+          بازگشت
+        </button>
+      </div>
 
-      <button type="button" onClick={() => navigate(-1)}>
-        Back
-      </button>
-
-      <form onSubmit={handleSubmite}>
+      <div className="flex items-center justify-between mb-8 border-s-4 border-primary ps-4">
         <div>
-          <label htmlFor="title">Brand Title</label>
-
-          <input
-            type="text"
-            id="title"
-            value={title || ""}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter brand title"
-            required
-          />
+          <h2 className="text-2xl sm:text-3xl font-bold text-text">ویرایش برند</h2>
+          <p className="text-sm text-text-muted mt-1">
+            اطلاعات برند را ویرایش و ذخیره کنید
+          </p>
         </div>
+      </div>
 
-        <div>
-          <label htmlFor="image">Brand Image</label>
+      <div className="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+        <form onSubmit={handleSubmite} className="flex flex-col gap-6">
+          
+          <div className="flex flex-col gap-2">
+            <label htmlFor="title" className="text-sm font-bold text-text">
+              نام برند
+            </label>
 
-          <input
-            type="file"
-            id="image"
-            accept="image/*"
-            onChange={(e) => {
-              if (img.find((item) => !item.remove)) {
-                notify("error", "You can only upload one image");
-                return;
-              }
+            <input
+              type="text"
+              id="title"
+              value={title || ""}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="نام برند را وارد کنید"
+              required
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            />
+          </div>
 
-              const id = img?.at(-1)?.id
-                ? img?.at(-1)?.id + 1
-                : 1;
+          <div className="flex flex-col gap-2">
+            <label htmlFor="image" className="text-sm font-bold text-text">
+              تصویر برند
+            </label>
 
-              setImg([
-                ...img,
-                {
-                  id,
-                  local: true,
-                  remove: false,
-                  data: e.target.files[0],
-                },
-              ]);
-            }}
-          />
+            <input
+              type="file"
+              id="image"
+              accept="image/*"
+              onChange={(e) => {
+                if (img.find((item) => !item.remove)) {
+                  notify("error", "فقط می‌توانید یک تصویر آپلود کنید");
+                  return;
+                }
 
-          {items}
-        </div>
+                const id = img?.at(-1)?.id
+                  ? img?.at(-1)?.id + 1
+                  : 1;
 
-        <div>
-          <label htmlFor="isPublished">Published</label>
+                setImg([
+                  ...img,
+                  {
+                    id,
+                    local: true,
+                    remove: false,
+                    data: e.target.files[0],
+                  },
+                ]);
+              }}
+              className="w-full bg-background border border-dashed border-border rounded-xl p-3 text-sm text-text-muted cursor-pointer file:rounded-xl file:border-0 file:bg-primary-soft file:px-4 file:py-2 file:text-sm file:font-bold file:text-primary hover:file:bg-primary/10 transition-all"
+            />
 
-          <input
-            type="checkbox"
-            id="isPublished"
-            checked={!!isPublished}
-            onChange={(e) => setIsPublished(e.target.checked)}
-          />
-        </div>
+            {items && items.length > 0 && (
+              <div className="flex flex-wrap gap-3 mt-3">{items}</div>
+            )}
+          </div>
 
-        <div>
-          <button type="button" onClick={() => navigate(-1)}>
-            Cancel
-          </button>
+          <div className="flex items-center gap-3 bg-background border border-border rounded-xl p-4">
+            <input
+              type="checkbox"
+              id="isPublished"
+              checked={!!isPublished}
+              onChange={(e) => setIsPublished(e.target.checked)}
+              className="w-5 h-5 rounded border-border text-primary focus:ring-primary cursor-pointer accent-primary"
+            />
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Updating..." : "Update Brand"}
-          </button>
-        </div>
-      </form>
+            <label
+              htmlFor="isPublished"
+              className="text-sm font-medium text-text cursor-pointer select-none"
+            >
+              انتشار برند
+            </label>
+          </div>
+
+          <div className="pt-4 border-t border-border/50 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full sm:flex-1 bg-primary hover:bg-primary-hover text-white py-3.5 rounded-xl font-medium transition-all duration-300 shadow-md shadow-primary/20 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+            >
+              {loading ? "در حال بروزرسانی..." : "ویرایش برند"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="w-full sm:w-auto bg-background border border-border text-text hover:bg-primary-soft hover:text-primary hover:border-primary px-6 py-3.5 rounded-xl font-medium transition-all duration-300"
+            >
+              انصراف
+            </button>
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 }
