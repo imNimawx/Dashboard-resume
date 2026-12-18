@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -7,13 +8,21 @@ import {
   FaBoxOpen,
   FaUsers,
   FaStore,
+  FaPlus,
 } from "react-icons/fa";
 
 const menu = [
   { label: "داشبورد", to: "/dashboard", icon: FaHome },
+
   { label: "برندها", to: "/dashboard/brand", icon: FaTags },
+  { label: "ایجاد برند", to: "/dashboard/brand/create", icon: FaPlus },
+
   { label: "دسته‌بندی‌ها", to: "/dashboard/category", icon: FaThLarge },
+  { label: "ایجاد دسته‌بندی", to: "/dashboard/category/create", icon: FaPlus },
+
   { label: "محصولات", to: "/dashboard/product", icon: FaBoxOpen },
+  { label: "ایجاد محصول", to: "/dashboard/product/create", icon: FaPlus },
+
   { label: "کاربران", to: "/dashboard/users", icon: FaUsers },
 ];
 
@@ -21,7 +30,9 @@ export default function SideBar() {
   const location = useLocation();
 
   const menuItems = menu.map(({ label, to, icon: Icon }) => {
-    const active = location.pathname === to;
+    const active =
+      location.pathname === to ||
+      (to !== "/dashboard" && location.pathname.startsWith(to + "/"));
 
     return (
       <Link
