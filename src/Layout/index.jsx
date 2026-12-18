@@ -2,8 +2,9 @@ import React from "react";
 import Navbar from "../Components/Navbar";
 import Sidebar from "../Components/Sidebar";
 import Footer from "../Components/Footer";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { logout } from "@/Store/Slices/AuthSlice/AuthSlice";
 
 export default function Layout() {
   const { token, user } = useSelector((state) => state.auth);
