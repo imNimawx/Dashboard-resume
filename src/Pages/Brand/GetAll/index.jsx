@@ -44,7 +44,7 @@ export default function GetAllBrand() {
 
       if (result.success) {
         setBrands(result.data);
-        setCountOfBrand(result.countOfBrands);
+        setCountOfBrand(result.count);
       } else {
         notify("error", result.message);
       }
