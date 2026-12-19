@@ -13,9 +13,7 @@ import CreateCategory from "../Pages/Category/Create";
 import GetAllCategory from "../Pages/Category/GetAll";
 import UpdateCategory from "../Pages/Category/Update";
 
-import CreateComment from "../Pages/Comments/Create";
 import GetAllComment from "../Pages/Comments/GetAll";
-import UpdateComment from "../Pages/Comments/Update";
 
 import Home from "../Pages/Home";
 
@@ -36,11 +34,10 @@ import Users from "../Pages/User";
 import GetAllUser from "../Pages/User/GetAll";
 import UpdateUser from "../Pages/User/Update";
 
-import CreateVarient from "../Pages/Varients/Create";
-import GetAllVarient from "../Pages/Varients/GetAll";
-import UpdateVarient from "../Pages/Varients/Update";
+
 
 import ProtectedRoute from "../Components/ProtectedRoute";
+import ReplayComments from "../Pages/Comments/Replay";
 
 const router = createBrowserRouter([
   {
@@ -136,12 +133,8 @@ const router = createBrowserRouter([
             element: <GetAllComment />,
           },
           {
-            path: "create",
-            element: <CreateComment />,
-          },
-          {
-            path: "update/:id",
-            element: <UpdateComment />,
+            path: "replay/:id",
+            element: <ReplayComments />,
           },
         ],
       },
@@ -181,24 +174,7 @@ const router = createBrowserRouter([
           },
         ],
       },
-      {
-        path: "variants",
-        element: <Outlet />,
-        children: [
-          {
-            index: true,
-            element: <GetAllVarient />,
-          },
-          {
-            path: "create",
-            element: <CreateVarient />,
-          },
-          {
-            path: "update/:id",
-            element: <UpdateVarient />,
-          },
-        ],
-      },
+     
     ],
   },
 ]);
