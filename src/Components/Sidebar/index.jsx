@@ -9,6 +9,10 @@ import {
   FaUsers,
   FaStore,
   FaPlus,
+  FaComments,
+  FaBoxes,
+  FaImages,
+  FaSlidersH,
 } from "react-icons/fa";
 
 const menu = [
@@ -24,6 +28,18 @@ const menu = [
   { label: "ایجاد محصول", to: "/dashboard/product/create", icon: FaPlus },
 
   { label: "کاربران", to: "/dashboard/users", icon: FaUsers },
+
+  { label: "دیدگاه‌ها", to: "/dashboard/comments", icon: FaComments },
+  { label: "ایجاد دیدگاه", to: "/dashboard/comments/create", icon: FaPlus },
+
+  { label: "ویژگی‌های محصول", to: "/dashboard/variants", icon: FaSlidersH },
+  { label: "ایجاد ویژگی", to: "/dashboard/variants/create", icon: FaPlus },
+
+  { label: "تنوع محصولات", to: "/dashboard/product-variant", icon: FaBoxes },
+  { label: "ایجاد تنوع محصول", to: "/dashboard/product-variant/create", icon: FaPlus },
+
+  { label: "اسلایدرها", to: "/dashboard/slider", icon: FaImages },
+  { label: "ایجاد اسلایدر", to: "/dashboard/slider/create", icon: FaPlus },
 ];
 
 export default function SideBar() {
